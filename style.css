@@ -1,0 +1,100 @@
+/*
+VOICE   clínico e acolhedor: um material de extensão que ensina sem intimidar.
+IDEA    o campo de visão do microscópio — cada ilustração aparece num disco com régua graduada.
+PICTURE as ilustrações do infográfico (rosa/lilás) dentro de campos circulares.
+COLOUR  ameixa profundo + orquídea (do infográfico) + lilás; verde só para "acertou".
+TYPE    Lexend nos títulos, Atkinson Hyperlegible no texto (legibilidade em primeiro lugar).
+*/
+:root {
+    color-scheme: light dark;
+    --bg: light-dark(#fbf6fa, #1b1020);
+    --surface: light-dark(#ffffff, #261729);
+    --lilac: light-dark(#ece1f4, #33203a);
+    --rose: light-dark(#f9dbe8, #42213a);
+    --plum: light-dark(#3a1240, #12091a);
+    --ink: light-dark(#2b1230, #f4e8f2);
+    --muted: light-dark(#6d5873, #c2adc6);
+    --orchid: light-dark(#a8226f, #f27fc0);
+    --orchid-ink: light-dark(#ffffff, #2a0c1f);
+    --line: light-dark(#e3d3e6, #47304b);
+    --ok: light-dark(#1b7556, #74d6ad);
+    --bad: light-dark(#b3261e, #ff8f86);
+    --r: 14px;
+    --display: "Lexend", "Segoe UI", system-ui, sans-serif;
+    --text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } html { scroll-behavior: auto !important } }
+
+* { box-sizing: border-box; min-width: 0; margin: 0; padding: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--bg); color: var(--ink); font: 17px/1.6 var(--text); overflow-x: clip }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.12; text-wrap: balance; font-weight: 600 }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); letter-spacing: -0.01em }
+h3 { font-size: 1.15rem }
+p, li { max-width: 68ch }
+a { color: var(--orchid) }
+img { max-width: 100%; display: block }
+:focus-visible { outline: 3px solid var(--orchid); outline-offset: 3px; border-radius: 6px }
+
+/* ---------- Cabeçalho ---------- */
+.top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line) }
+.top-in { max-width: 1240px; margin: 0 auto; padding: 0.7rem max(4vw, 16px); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap }
+.brand { font-family: var(--display); font-weight: 600; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.55rem; font-size: 1rem }
+.brand svg { flex: none }
+.nav { display: flex; gap: 0.25rem; flex-wrap: wrap }
+.nav a { color: var(--ink); text-decoration: none; font-size: 0.93rem; font-weight: 700; padding: 0.5rem 0.7rem; border-radius: 999px; min-height: 40px; display: inline-flex; align-items: center }
+.nav a:hover { background: var(--lilac) }
+.nav a.cta { background: var(--orchid); color: var(--orchid-ink) }
+.nav a[aria-current=page] { background: var(--lilac) }
+@media (max-width: 760px) { .nav { overflow-x: auto; flex-wrap: nowrap; width: 100%; padding-bottom: 2px } .nav a { flex: none } }
+
+/* ---------- Blocos ---------- */
+.band { padding: clamp(48px, 7vw, 96px) max(5vw, 16px) }
+.wrap { max-width: 1240px; margin: 0 auto }
+.band.tint { background: var(--lilac) }
+.band.dark { background: var(--plum); color: #f4e8f2 }
+.lead { color: var(--muted); font-size: 1.08rem; margin-top: 0.6rem; max-width: 62ch }
+.band.dark .lead { color: #d9c4dc }
+.head { margin-bottom: clamp(28px, 4vw, 48px) }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0.7rem 1.4rem; border-radius: 999px; font: 700 1rem var(--text); text-decoration: none; cursor: pointer; border: 2px solid transparent; transition: transform .15s, background .15s }
+.btn:hover { transform: translateY(-1px) }
+.btn-main { background: var(--orchid); color: var(--orchid-ink) }
+.btn-ghost { background: transparent; color: inherit; border-color: currentColor }
+.btn[disabled] { opacity: .5; cursor: not-allowed; transform: none }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(18px, 2.4vw, 28px) }
+.card ul { padding-left: 1.2rem }
+.card li { margin-bottom: 0.45rem }
+.card h3 { margin-bottom: 0.6rem }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.25rem }
+
+/* Campo de microscópio: disco com régua graduada */
+.field { position: relative; aspect-ratio: 1; border-radius: 50%; background: var(--rose); display: grid; place-items: center; overflow: hidden; box-shadow: inset 0 0 0 6px var(--surface), inset 0 0 0 7px var(--line) }
+.field img { width: 78%; height: 78%; object-fit: contain }
+
+/* Formulários */
+label.lbl { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem }
+.input, select.input, textarea.input { width: 100%; font: 16px/1.4 var(--text); color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 0.7rem 0.85rem; margin-bottom: 1rem; min-height: 48px }
+.input:focus { border-color: var(--orchid); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--orchid) 25%, transparent) }
+.note { font-size: 0.88rem; color: var(--muted) }
+.status { font-weight: 700; margin-top: 0.6rem; min-height: 1.6em }
+.status.ok { color: var(--ok) } .status.bad { color: var(--bad) }
+
+/* Barras horizontais (HTML) */
+.bars { display: grid; gap: 0.7rem }
+.bar-row { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 3.2rem; gap: 0.75rem; align-items: center; font-size: 0.95rem }
+.bar-track { height: 12px; background: var(--lilac); border-radius: 999px; overflow: hidden }
+.bar-fill { height: 100%; background: var(--orchid); border-radius: 999px; transition: width .5s ease }
+.bar-row .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700 }
+
+/* Rodapé */
+.foot { background: var(--plum); color: #d9c4dc; padding: clamp(40px, 6vw, 72px) max(5vw, 16px) 28px; font-size: 0.93rem }
+.foot h4 { color: #fff; font-size: 1.02rem; margin-bottom: 0.6rem }
+.foot .refs { padding-left: 1.1rem; color: #bda6c1; font-size: 0.86rem }
+.foot .refs li { margin-bottom: 0.5rem }
+.foot .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; padding-top: 1rem; font-size: 0.84rem; color: #bda6c1 }
+.foot a { color: #f7a8d3 }
