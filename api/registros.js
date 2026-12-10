@@ -3,8 +3,16 @@
 // POST /api/registros {colecao,id,segredo,dados} -> cria ou atualiza o registro daquela pessoa
 
 const COLECOES = ["quiz", "feedback"];
-const URL_REDIS = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// A Vercel pode criar as variáveis com um prefixo (ex.: EMBRIOLOGIA_KV_REST_API_URL), então procuramos pelo final do nome.
+function findEnv(suffixes) {
+    for (const s of suffixes) if (process.env[s]) return process.env[s];
+    const k = Object.keys(process.env).find(n => suffixes.some(s => n.endsWith("_" + s)));
+    return k ? process.env[k] : undefined;
+}
+const URL_REDIS = findEnv(["KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"]);
+const TOKEN = findEnv(["KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN"]);
+// Só os NOMES das variáveis ligadas a Redis/KV, para diagnóstico (nunca os valores).
+const ENV_NOMES = Object.keys(process.env).filter(n => /KV|REDIS|UPSTASH/i.test(n));
 
 async function redis(...cmd) {
     const r = await fetch(URL_REDIS, {
@@ -19,7 +27,7 @@ async function redis(...cmd) {
 
 module.exports = async (req, res) => {
     res.setHeader("Cache-Control", "no-store");
-    if (!URL_REDIS || !TOKEN) return res.status(500).json({ erro: "Banco não configurado na Vercel." });
+    if (!URL_REDIS || !TOKEN) return res.status(500).json({ erro: "Banco não configurado na Vercel.", variaveis_encontradas: ENV_NOMES });
 
     try {
         if (req.method === "GET") {
@@ -54,6 +62,6 @@ module.exports = async (req, res) => {
         res.setHeader("Allow", "GET, POST");
         return res.status(405).json({ erro: "Método não permitido." });
     } catch (e) {
-        return res.status(500).json({ erro: "Falha ao acessar o banco." });
+        return res.status(500).json({ erro: "Falha ao acessar o banco.", detalhe: String(e && e.message || e).slice(0, 200) });
     }
 };
